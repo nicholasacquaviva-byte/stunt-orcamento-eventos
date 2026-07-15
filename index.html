@@ -293,7 +293,7 @@
 const CONFIG = {
   whatsapp: "5511996568353",             // seu número com 55 + DDD, só dígitos
   email:    "eventos@stuntburger.com.br", // e-mail que recebe as solicitações
-  webhook:  ""                            // opcional: URL do webhook n8n (grava o lead antes de abrir o WhatsApp)
+  sheetsUrl:  "https://script.google.com/macros/s/AKfy....../exec"                            // opcional: URL do webhook n8n (grava o lead antes de abrir o WhatsApp)
 };
 /* ========================================================== */
 
@@ -397,11 +397,12 @@ function texto(d){
 }
 
 async function registra(d){
-  if (!CONFIG.webhook) return;
+  if (!CONFIG.sheetsUrl) return;
   try {
-    await fetch(CONFIG.webhook, {
+    await fetch(CONFIG.sheetsUrl, {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
       body: JSON.stringify({origem: "site-orcamento-eventos", ...d, criado_em: new Date().toISOString()})
     });
   } catch (e) { /* não bloqueia o envio */ }
